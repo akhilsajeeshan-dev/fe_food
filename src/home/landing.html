@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="ChiliRun — hot food delivered in 20 minutes flat.">
+<title>ChiliRun | Hot food, delivered fast</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Work+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+
+  /* ===========================================================
+     1. CSS CUSTOM PROPERTIES (design tokens) — reused everywhere
+     =========================================================== */
+  :root{
+    --ink:      #171310;   /* near-black background */
+    --ink-soft: #241d17;   /* card surface on dark */
+    --paper:    #fbf3e4;   /* warm off-white */
+    --chili:    #e5451b;   /* primary accent */
+    --mango:    #f4a522;   /* secondary accent */
+    --basil:    #3e6b4f;   /* "open / fresh" accent, used sparingly */
+    --line:     rgba(251,243,228,0.14);
+
+    --display: 'Bebas Neue', sans-serif;
+    --body:    'Work Sans', sans-serif;
+    --mono:    'Space Mono', monospace;
+
+    --radius: 14px;
+    --max: 1180px;
+  }
+
+  /* ===========================================================
+     2. RESET / BASE ELEMENT STYLES
+     =========================================================== */
+  *, *::before, *::after{ box-sizing: border-box; margin: 0; padding: 0; }
+
+  html{ scroll-behavior: smooth; }
+
+  body{
+    font-family: var(--body);
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  img{ max-width: 100%; display: block; }
+  a{ color: inherit; text-decoration: none; }
+  ul{ list-style: none; }
+  button{ font: inherit; cursor: pointer; border: none; background: none; }
+  input{ font: inherit; }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible{
+    outline: 3px solid var(--mango);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    html{ scroll-behavior: auto; }
+  }
+
+  .wrap{
+    max-width: var(--max);
+    margin-inline: auto;
+    padding-inline: 24px;
+  }
+
+  .eyebrow{
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  /* ===========================================================
+     3. HEADER / NAV — position: sticky
+     =========================================================== */
+  .site-header{
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--ink);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .nav{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 16px;
+    color: var(--paper);
+  }
+
+  .logo{
+    font-family: var(--display);
+    font-size: 1.7rem;
+    letter-spacing: 0.02em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .logo span{ color: var(--chili); }
+
+  .nav-links{
+    display: flex;
+    gap: 32px;
+    font-size: 0.92rem;
+    font-weight: 500;
+  }
+  .nav-links a{
+    position: relative;
+    padding-block: 4px;
+  }
+  .nav-links a::after{
+    content: "";
+    position: absolute;
+    left: 0; bottom: 0;
+    width: 0%;
+    height: 2px;
+    background: var(--chili);
+    transition: width 0.25s ease;
+  }
+  .nav-links a:hover::after{ width: 100%; }
+
+  .nav-cta{
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .btn{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.92rem;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+  }
+  .btn-primary{
+    background: var(--chili);
+    color: var(--paper);
+    box-shadow: 0 6px 0 #a52c0f;
+  }
+  .btn-primary:hover{
+    transform: translateY(-2px);
+    box-shadow: 0 8px 0 #a52c0f;
+  }
+  .btn-primary:active{
+    transform: translateY(2px);
+    box-shadow: 0 3px 0 #a52c0f;
+  }
+  .btn-ghost{
+    color: var(--paper);
+    border: 1px solid var(--line);
+  }
+  .btn-ghost:hover{ background: rgba(251,243,228,0.08); }
+
+  .nav-toggle{
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    padding: 6px;
+  }
+  .nav-toggle span{
+    width: 24px; height: 2px; background: var(--paper);
+  }
+
+  /* ===========================================================
+     4. HERO — CSS Grid split layout + floating ticket card
+     =========================================================== */
+  .hero{
+    background: var(--ink);
+    color: var(--paper);
+    padding-block: 72px 110px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero .wrap{
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 48px;
+    align-items: center;
+  }
+
+  .hero h1{
+    font-family: var(--display);
+    font-size: clamp(3rem, 6vw, 5rem);
+    line-height: 0.96;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+  }
+  .hero h1 em{
+    font-style: normal;
+    color: var(--chili);
+  }
+
+  .hero p.lede{
+    margin-top: 20px;
+    max-width: 46ch;
+    font-size: 1.08rem;
+    color: rgba(251,243,228,0.78);
+  }
+
+  .hero .eyebrow{ color: var(--mango); margin-bottom: 14px; display: block; }
+
+  /* address search form */
+  .search-form{
+    margin-top: 34px;
+    display: flex;
+    background: var(--paper);
+    border-radius: 999px;
+    padding: 6px;
+    max-width: 460px;
+    box-shadow: 0 20px 40px -18px rgba(0,0,0,0.6);
+  }
+  .search-form input{
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 12px 18px;
+    color: var(--ink);
+    font-size: 0.95rem;
+  }
+  .search-form input::placeholder{ color: #8a7f6d; }
+  .search-form button{
+    background: var(--ink);
+    color: var(--paper);
+    padding: 12px 26px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: background 0.18s ease;
+  }
+  .search-form button:hover{ background: var(--chili); }
+
+  .hero-stats{
+    display: flex;
+    gap: 32px;
+    margin-top: 40px;
+  }
+  .hero-stats div strong{
+    font-family: var(--display);
+    font-size: 1.9rem;
+    display: block;
+    color: var(--mango);
+  }
+  .hero-stats div span{
+    font-size: 0.78rem;
+    color: rgba(251,243,228,0.65);
+  }
+
+  /* the "order ticket" mock card — signature element */
+  .ticket{
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: var(--radius);
+    padding: 28px 26px 26px;
+    position: relative;
+    box-shadow: 0 30px 60px -20px rgba(0,0,0,0.55);
+    transform: rotate(2.5deg);
+  }
+  .ticket::before,
+  .ticket::after{
+    /* torn-edge notches top & bottom, receipt style */
+    content: "";
+    position: absolute;
+    left: 0; right: 0;
+    height: 14px;
+    background:
+      radial-gradient(circle at 10px 0, transparent 8px, var(--paper) 8.5px) repeat-x;
+    background-size: 20px 14px;
+  }
+  .ticket::before{ top: -7px; }
+  .ticket::after{ bottom: -7px; transform: scaleY(-1); }
+
+  .ticket-head{
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 1px dashed #c9bda3;
+    padding-bottom: 14px;
+  }
+  .ticket-head .order-no{ font-family: var(--mono); font-size: 0.78rem; color: #7a6f5b; }
+  .ticket-head .status{
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--basil);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .status .dot{
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--basil);
+    animation: pulse 1.6s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%, 100%{ box-shadow: 0 0 0 0 rgba(62,107,79,0.5); }
+    50%{ box-shadow: 0 0 0 6px rgba(62,107,79,0); }
+  }
+
+  .ticket-items{ padding-block: 16px; }
+  .ticket-items li{
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.92rem;
+    padding-block: 6px;
+  }
+  .ticket-items li span:last-child{ font-family: var(--mono); }
+
+  .ticket-total{
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px dashed #c9bda3;
+    padding-top: 14px;
+    font-weight: 700;
+  }
+  .ticket-total span:last-child{ font-family: var(--mono); color: var(--chili); }
+
+  .ticket-eta{
+    margin-top: 16px;
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    display: flex;
+    justify-content: space-between;
+  }
+  .ticket-eta strong{ color: var(--mango); }
+
+  /* ===========================================================
+     5. TORN-RECEIPT SECTION DIVIDER (repeating signature motif)
+     =========================================================== */
+  .tear{
+    height: 22px;
+    background: var(--paper);
+    clip-path: polygon(
+      0% 100%, 4% 0%, 8% 100%, 12% 0%, 16% 100%, 20% 0%, 24% 100%, 28% 0%,
+      32% 100%, 36% 0%, 40% 100%, 44% 0%, 48% 100%, 52% 0%, 56% 100%, 60% 0%,
+      64% 100%, 68% 0%, 72% 100%, 76% 0%, 80% 100%, 84% 0%, 88% 100%, 92% 0%,
+      96% 100%, 100% 0%, 100% 100%
+    );
+  }
+
+  /* ===========================================================
+     6. CATEGORY PILLS — flex row, horizontal scroll on overflow
+     =========================================================== */
+  .categories{
+    padding-block: 40px;
+    border-bottom: 1px solid #e6dcc6;
+  }
+  .cat-row{
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: thin;
+  }
+  .cat-row::-webkit-scrollbar{ height: 6px; }
+  .cat-row::-webkit-scrollbar-thumb{ background: #d8cba8; border-radius: 999px; }
+
+  .pill{
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: 999px;
+    border: 1px solid #ded1ae;
+    font-size: 0.88rem;
+    font-weight: 500;
+    background: #fff;
+    transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+  }
+  .pill:hover, .pill.active{
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+  }
+
+  /* ===========================================================
+     7. "HOW IT WORKS" — flexbox, real sequence so numbers are earned
+     =========================================================== */
+  .steps{ padding-block: 84px; }
+
+  .section-head{
+    max-width: 560px;
+    margin-bottom: 48px;
+  }
+  .section-head .eyebrow{ color: var(--chili); margin-bottom: 10px; display:block; }
+  .section-head h2{
+    font-family: var(--display);
+    font-size: clamp(2.2rem, 4vw, 3rem);
+    text-transform: uppercase;
+    line-height: 1.02;
+  }
+  .section-head p{
+    margin-top: 12px;
+    color: #5c5241;
+    font-size: 1.02rem;
+  }
+
+  .step-row{
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .step{
+    flex: 1 1 260px;
+    background: #fff;
+    border: 1px solid #ede2c6;
+    border-radius: var(--radius);
+    padding: 28px 24px;
+    position: relative;
+  }
+  .step .num{
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: #a89a76;
+  }
+  .step h3{
+    font-family: var(--display);
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    margin-top: 10px;
+    letter-spacing: 0.02em;
+  }
+  .step p{ margin-top: 8px; color: #5c5241; font-size: 0.94rem; }
+  .step-row .step:not(:last-child)::after{
+    content: "→";
+    position: absolute;
+    right: -30px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.3rem;
+    color: #d8cba8;
+  }
+  @media (max-width: 900px){
+    .step-row .step::after{ display: none; }
+  }
+
+  /* ===========================================================
+     8. FEATURED RESTAURANTS — CSS Grid cards
+     =========================================================== */
+  .restaurants{
+    background: var(--ink);
+    color: var(--paper);
+    padding-block: 84px;
+  }
+  .restaurants .section-head .eyebrow{ color: var(--mango); }
+  .restaurants .section-head p{ color: rgba(251,243,228,0.7); }
+
+  .rest-grid{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .rest-card{
+    background: var(--ink-soft);
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--line);
+    transition: transform 0.22s ease, border-color 0.22s ease;
+  }
+  .rest-card:hover{ transform: translateY(-6px); border-color: var(--chili); }
+
+  .rest-thumb{
+    height: 150px;
+    position: relative;
+  }
+  /* gradient placeholders standing in for real photography */
+  .thumb-1{ background: linear-gradient(135deg, #e5451b, #f4a522); }
+  .thumb-2{ background: linear-gradient(135deg, #3e6b4f, #7fae8c); }
+  .thumb-3{ background: linear-gradient(135deg, #a52c0f, #e5451b); }
+
+  .rest-badge{
+    position: absolute;
+    top: 12px; left: 12px;
+    background: rgba(23,19,16,0.8);
+    color: var(--paper);
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  .rest-body{ padding: 18px 20px 22px; }
+  .rest-body h3{ font-size: 1.08rem; font-weight: 700; }
+  .rest-meta{
+    display: flex;
+    justify-content: space-between;
+    margin-top: 6px;
+    font-size: 0.82rem;
+    color: rgba(251,243,228,0.6);
+  }
+  .rest-meta .rating{ color: var(--mango); font-family: var(--mono); }
+
+  .rest-tags{
+    display: flex;
+    gap: 6px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+  }
+  .rest-tags span{
+    font-size: 0.72rem;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    color: rgba(251,243,228,0.75);
+  }
+
+  /* ===========================================================
+     9. APP DOWNLOAD CTA — two-column split
+     =========================================================== */
+  .download{
+    padding-block: 90px;
+  }
+  .download .wrap{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+    background: var(--mango);
+    border-radius: 24px;
+    padding: 56px;
+  }
+  .download h2{
+    font-family: var(--display);
+    font-size: clamp(2rem, 4vw, 3rem);
+    text-transform: uppercase;
+    line-height: 1;
+    color: var(--ink);
+  }
+  .download p{ margin-top: 14px; color: #3a2f1c; max-width: 42ch; }
+
+  .store-row{
+    display: flex;
+    gap: 14px;
+    margin-top: 26px;
+  }
+  .store-btn{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+  }
+  .store-btn strong{ display: block; font-size: 0.98rem; }
+  .store-btn small{ opacity: 0.7; font-size: 0.7rem; }
+
+  .download-visual{
+    justify-self: center;
+    width: 100%;
+    max-width: 260px;
+    aspect-ratio: 9 / 16;
+    background: var(--ink);
+    border-radius: 28px;
+    border: 6px solid var(--ink);
+    box-shadow: 0 30px 50px -20px rgba(0,0,0,0.4);
+    position: relative;
+    overflow: hidden;
+  }
+  .download-visual::before{
+    content: "12:41";
+    position: absolute;
+    top: 14px; left: 50%;
+    transform: translateX(-50%);
+    font-family: var(--mono);
+    color: var(--paper);
+    font-size: 0.72rem;
+  }
+  .download-visual::after{
+    content: "Your order is 4 min away";
+    position: absolute;
+    bottom: 20px; left: 16px; right: 16px;
+    background: var(--chili);
+    color: var(--paper);
+    font-size: 0.72rem;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-family: var(--mono);
+  }
+
+  /* ===========================================================
+     10. TESTIMONIALS — flex row
+     =========================================================== */
+  .testimonials{ padding-block: 84px; }
+  .quote-row{
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .quote{
+    flex: 1 1 300px;
+    background: #fff;
+    border-left: 4px solid var(--chili);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 24px 26px;
+  }
+  .quote p{ font-size: 0.98rem; color: #3a2f1c; }
+  .quote footer{
+    margin-top: 14px;
+    font-family: var(--mono);
+    font-size: 0.76rem;
+    color: #8a7f6d;
+  }
+
+  /* ===========================================================
+     11. NEWSLETTER STRIP
+     =========================================================== */
+  .newsletter{
+    background: var(--basil);
+    color: var(--paper);
+    padding-block: 56px;
+  }
+  .newsletter .wrap{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .newsletter h3{
+    font-family: var(--display);
+    font-size: 1.6rem;
+    text-transform: uppercase;
+  }
+  .newsletter form{
+    display: flex;
+    gap: 10px;
+  }
+  .newsletter input{
+    padding: 12px 16px;
+    border-radius: 8px;
+    border: 1px solid rgba(251,243,228,0.3);
+    background: rgba(0,0,0,0.15);
+    color: var(--paper);
+    min-width: 240px;
+  }
+  .newsletter input::placeholder{ color: rgba(251,243,228,0.6); }
+
+  /* ===========================================================
+     12. FOOTER — grid columns
+     =========================================================== */
+  .site-footer{
+    background: var(--ink);
+    color: rgba(251,243,228,0.75);
+    padding-block: 60px 30px;
+  }
+  .footer-grid{
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    gap: 32px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid var(--line);
+  }
+  .footer-grid .logo{ margin-bottom: 12px; }
+  .footer-grid p{ font-size: 0.88rem; max-width: 30ch; }
+  .footer-col h4{
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--paper);
+    margin-bottom: 14px;
+  }
+  .footer-col ul li{ margin-bottom: 10px; font-size: 0.9rem; }
+  .footer-col ul li a:hover{ color: var(--mango); }
+
+  .footer-bottom{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 24px;
+    font-size: 0.8rem;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .social{ display: flex; gap: 16px; }
+
+  /* ===========================================================
+     13. RESPONSIVE — mobile breakpoints
+     =========================================================== */
+  @media (max-width: 980px){
+    .hero .wrap{ grid-template-columns: 1fr; }
+    .ticket{ transform: none; max-width: 420px; }
+    .rest-grid{ grid-template-columns: repeat(2, 1fr); }
+    .download .wrap{ grid-template-columns: 1fr; padding: 36px; }
+    .download-visual{ order: -1; }
+    .footer-grid{ grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 700px){
+    .nav-links, .nav-cta .btn-ghost{ display: none; }
+    .nav-toggle{ display: flex; }
+    .hero-stats{ gap: 20px; flex-wrap: wrap; }
+    .rest-grid{ grid-template-columns: 1fr; }
+    .step-row{ flex-direction: column; }
+    .footer-grid{ grid-template-columns: 1fr; }
+    .newsletter .wrap{ flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- =========================================================
+       HEADER
+       ========================================================= -->
+  <header class="site-header">
+    <div class="wrap nav">
+      <a href="#top" class="logo">Chili<span>Run</span></a>
+
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="#restaurants">Restaurants</a></li>
+          <li><a href="#steps">How it works</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#download">Get the app</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-cta">
+        <a href="#" class="btn btn-ghost">Sign in</a>
+        <a href="#download" class="btn btn-primary">Order now</a>
+        <button class="nav-toggle" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       HERO
+       ========================================================= -->
+  <section class="hero" id="top">
+    <div class="wrap">
+      <div class="hero-copy">
+        <span class="eyebrow">Open till 2am · 40 cities</span>
+        <h1>Hot food,<br>at your door<br>in <em>20&nbsp;minutes.</em></h1>
+        <p class="lede">ChiliRun connects you to the fastest kitchens in town — tracked live, from the pan to your porch.</p>
+
+        <form class="search-form" action="#" method="get">
+          <label for="address" class="sr-only" style="position:absolute; left:-9999px;">Delivery address</label>
+          <input type="text" id="address" name="address" placeholder="Enter your delivery address" required>
+          <button type="submit">Find food</button>
+        </form>
+
+        <div class="hero-stats">
+          <div>
+            <strong>20 min</strong>
+            <span>avg. delivery time</span>
+          </div>
+          <div>
+            <strong>1,200+</strong>
+            <span>kitchens on ChiliRun</span>
+          </div>
+          <div>
+            <strong>4.8★</strong>
+            <span>average rider rating</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- signature element: live order ticket -->
+      <div class="ticket" aria-hidden="true">
+        <div class="ticket-head">
+          <span class="order-no">ORDER #4471</span>
+          <span class="status"><span class="dot"></span>Cooking</span>
+        </div>
+        <ul class="ticket-items">
+          <li><span>Ghost Pepper Wings ×2</span><span>$14.00</span></li>
+          <li><span>Loaded Kimchi Fries</span><span>$8.50</span></li>
+          <li><span>Mango Lassi</span><span>$4.00</span></li>
+        </ul>
+        <div class="ticket-total">
+          <span>Total</span>
+          <span>$26.50</span>
+        </div>
+        <div class="ticket-eta">
+          <span>Rider Priya is 4 stops away</span>
+          <strong>ETA 11m</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="tear" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       CATEGORY PILLS
+       ========================================================= -->
+  <section class="categories">
+    <div class="wrap">
+      <div class="cat-row" role="list">
+        <button class="pill active" role="listitem">🌶️ Spicy</button>
+        <button class="pill" role="listitem">🍜 Noodles</button>
+        <button class="pill" role="listitem">🍔 Burgers</button>
+        <button class="pill" role="listitem">🥟 Dumplings</button>
+        <button class="pill" role="listitem">🍕 Pizza</button>
+        <button class="pill" role="listitem">🥗 Healthy</button>
+        <button class="pill" role="listitem">🍩 Dessert</button>
+        <button class="pill" role="listitem">🌮 Tacos</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       HOW IT WORKS
+       ========================================================= -->
+  <section class="steps" id="steps">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">The route</span>
+        <h2>From order to doorstep</h2>
+        <p>Three stops, one ticket — you can watch every one of them happen live.</p>
+      </div>
+
+      <div class="step-row">
+        <article class="step">
+          <span class="num">01 / stop</span>
+          <h3>Place your order</h3>
+          <p>Pick a kitchen, build your order, and pay — checkout takes under 30 seconds.</p>
+        </article>
+        <article class="step">
+          <span class="num">02 / stop</span>
+          <h3>Kitchen fires it</h3>
+          <p>Your ticket prints the moment you pay. Most kitchens start cooking within 90 seconds.</p>
+        </article>
+        <article class="step">
+          <span class="num">03 / stop</span>
+          <h3>Rider brings it hot</h3>
+          <p>Track your rider on the map and get a knock the second they're outside.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       FEATURED RESTAURANTS
+       ========================================================= -->
+  <section class="restaurants" id="restaurants">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Trending tonight</span>
+        <h2>Kitchens near you</h2>
+        <p>The busiest tickets on ChiliRun this week, ranked by how fast they're moving.</p>
+      </div>
+
+      <div class="rest-grid">
+        <article class="rest-card">
+          <div class="rest-thumb thumb-1">
+            <span class="rest-badge">18 min</span>
+          </div>
+          <div class="rest-body">
+            <h3>Smoke &amp; Ember</h3>
+            <div class="rest-meta"><span>Korean BBQ</span><span class="rating">4.9★</span></div>
+            <div class="rest-tags"><span>Spicy</span><span>Grill</span></div>
+          </div>
+        </article>
+
+        <article class="rest-card">
+          <div class="rest-thumb thumb-2">
+            <span class="rest-badge">22 min</span>
+          </div>
+          <div class="rest-body">
+            <h3>Green Basil Table</h3>
+            <div class="rest-meta"><span>Thai · Vegan-friendly</span><span class="rating">4.7★</span></div>
+            <div class="rest-tags"><span>Healthy</span><span>Noodles</span></div>
+          </div>
+        </article>
+
+        <article class="rest-card">
+          <div class="rest-thumb thumb-3">
+            <span class="rest-badge">15 min</span>
+          </div>
+          <div class="rest-body">
+            <h3>Ghost Pepper Co.</h3>
+            <div class="rest-meta"><span>American · Wings</span><span class="rating">4.8★</span></div>
+            <div class="rest-tags"><span>Spicy</span><span>Late night</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       APP DOWNLOAD CTA
+       ========================================================= -->
+  <section class="download" id="download">
+    <div class="wrap">
+      <div class="download-copy">
+        <h2>Order faster from the app</h2>
+        <p>Save your addresses, track riders live, and reorder your last ticket in one tap.</p>
+        <div class="store-row">
+          <a href="#" class="store-btn">
+            <span>📱</span>
+            <span><small>Download on the</small><strong>App Store</strong></span>
+          </a>
+          <a href="#" class="store-btn">
+            <span>▶️</span>
+            <span><small>Get it on</small><strong>Google Play</strong></span>
+          </a>
+        </div>
+      </div>
+      <div class="download-visual" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       TESTIMONIALS
+       ========================================================= -->
+  <section class="testimonials" id="reviews">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Word on the street</span>
+        <h2>What riders and regulars say</h2>
+      </div>
+      <div class="quote-row">
+        <blockquote class="quote">
+          <p>"I've timed it — 19 minutes from payment to my door, twice this week."</p>
+          <footer>— Meera, Kozhikode</footer>
+        </blockquote>
+        <blockquote class="quote">
+          <p>"The live ticket tracking means I stop refreshing the app every ten seconds."</p>
+          <footer>— Jordan, Austin</footer>
+        </blockquote>
+        <blockquote class="quote">
+          <p>"Kitchens actually update the status. My food shows up when it says it will."</p>
+          <footer>— Aiko, Osaka</footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       NEWSLETTER
+       ========================================================= -->
+  <section class="newsletter">
+    <div class="wrap">
+      <h3>Get 20% off your first order</h3>
+      <form action="#" method="post">
+        <input type="email" name="email" placeholder="you@email.com" required aria-label="Email address">
+        <button type="submit" class="btn btn-primary">Send my code</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       FOOTER
+       ========================================================= -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a href="#top" class="logo">Chili<span>Run</span></a>
+          <p>Fast, tracked delivery from the kitchens your neighborhood already loves.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Press</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>For riders</h4>
+          <ul>
+            <li><a href="#">Become a rider</a></li>
+            <li><a href="#">Rider app</a></li>
+            <li><a href="#">Safety</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="#">Help center</a></li>
+            <li><a href="#">Order issues</a></li>
+            <li><a href="#">Contact us</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 ChiliRun. All rights reserved.</span>
+        <div class="social">
+          <a href="#" aria-label="Instagram">Instagram</a>
+          <a href="#" aria-label="Twitter">Twitter</a>
+          <a href="#" aria-label="TikTok">TikTok</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Minimal JS: mobile nav toggle only
+    const toggle = document.querySelector('.nav-toggle');
+    const links = document.querySelector('.nav-links');
+    if (toggle) {
+      toggle.addEventListener('click', () => {
+        links.style.display = links.style.display === 'flex' ? 'none' : 'flex';
+      });
+    }
+  </script>
+
+</body>
+</html>
